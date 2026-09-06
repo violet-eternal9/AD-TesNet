@@ -1,0 +1,222 @@
+# AD-TesNet
+
+Official implementation package for **Semantic-Guided Adaptive Deformable
+Transparent Prototype Learning for Remote Sensing Scene Classification**.
+
+AD-TesNet extends [TesNet](https://github.com/JackeyWang96/TesNet) with:
+
+1. a Semantic-Guided Dynamic Dual Gate (SG-Gate) that regulates intermediate
+   structural detail using the image-level semantic state; and
+2. prototype-specific multi-point evidence acquisition with bounded bilinear
+   sampling.
+
+The classifier retains one TesNet Grassmannian embedding space. Prototype
+projection still uses unwarped training patches, so the learned basis concepts
+remain traceable to physical image evidence.
+
+## Repository layout
+
+```text
+.
+|-- adtesnet/                 Training, evaluation, and dataset utilities
+|   |-- manifests/            Filename-level splits used in the paper
+|   `-- scripts/              Preparation, visualization, and analysis tools
+|-- models/                   AD-TesNet, SG-Gate, deformable head, backbones
+|-- results/                  Compact machine-readable paper results
+|-- scripts/                  Reproduction shell scripts
+|-- tests/                    Forward/backward contract test
+|-- model.py                  TesNet model extended by AD-TesNet
+|-- push.py                   Prototype projection utility
+|-- CITATION.cff              Citation metadata
+`-- THIRD_PARTY_NOTICE.md     Upstream provenance and licensing notice
+```
+
+Datasets, checkpoints, prototype images, logs, and run directories are not
+tracked.
+
+## Installation
+
+Python 3.10 or newer and a CUDA-capable PyTorch installation are recommended.
+The reported experiments used PyTorch 2.4 and torchvision 0.19.
+
+```bash
+git clone https://github.com/violet-eternal9/AD-TesNet.git
+cd AD-TesNet
+python -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e .
+```
+
+The contract test does not download pretrained weights:
+
+```bash
+python tests/test_modules.py --device cpu
+# or
+python tests/test_modules.py --device cuda
+```
+
+A successful run ends with `AD_TESNET_MODULE_TEST=PASS`.
+
+## Datasets
+
+Download the datasets from their official sources and arrange them as follows:
+
+```text
+data/
+|-- NWPU-RESISC45/
+|   |-- airplane/
+|   |-- airport/
+|   `-- ...                   45 class folders, 700 images per class
+`-- RSI-CB256/
+    |-- construction land/
+    |   `-- ...
+    `-- ...                   Original two-level class tree
+```
+
+- NWPU-RESISC45: <https://arxiv.org/abs/1703.00121>
+- RSI-CB: <https://github.com/lehaifeng/RSI-CB>
+
+By default, code reads `./data`. To store images elsewhere, set one environment
+variable before running any command:
+
+```bash
+export ADTESNET_DATA_ROOT=/absolute/path/to/dataset-parent
+```
+
+The repository includes the exact filename-level manifests used in the paper:
+three NWPU split seeds (`42`, `123`, and `2024`) and the fixed RSI-CB256 split.
+Their SHA-256 digests are recorded in `MANIFEST_SHA256SUMS`.
+To regenerate them from the original class trees:
+
+```bash
+python -m adtesnet.scripts.prepare_nwpu \
+  --data-root "$ADTESNET_DATA_ROOT/NWPU-RESISC45" --seed 42
+
+python -m adtesnet.scripts.prepare_rsicb \
+  --data-root "$ADTESNET_DATA_ROOT" --seed 42
+```
+
+NWPU follows a 20% development protocol: 140 images per class enter the
+development pool, of which 14 are reserved for validation, leaving 126 train,
+14 validation, and 560 test images per class. RSI-CB256 uses a class-stratified
+70/15/15 split.
+
+Re-run the readability, dimension/channel, MD5, and perceptual-hash audit with:
+
+```bash
+python -m adtesnet.scripts.check_dataset_integrity
+```
+
+Reports are written to `outputs/dataset_integrity/` and are ignored by Git.
+
+## Training
+
+Run AD-TesNet on one NWPU split:
+
+```bash
+python -m adtesnet.train_advanced \
+  --dataset nwpu_resisc45 \
+  --model ad_tesnet \
+  --gate-type semantic \
+  --deformable-head \
+  --variant full \
+  --seed 42 \
+  --split-seed 42 \
+  --gpu 0 \
+  --run-name paper-seed42
+```
+
+Run all three paper seeds:
+
+```bash
+bash scripts/reproduce_nwpu.sh 0
+```
+
+Run the matched controls:
+
+```bash
+python -m adtesnet.train_experiment --method resnet34 \
+  --dataset nwpu_resisc45 --seed 42 --split-seed 42 --gpu 0
+
+python -m adtesnet.train_experiment --method protopnet \
+  --dataset nwpu_resisc45 --seed 42 --split-seed 42 --gpu 0
+
+python -m adtesnet.train_baseline \
+  --dataset nwpu_resisc45 --seed 42 --split-seed 42 --gpu 0
+```
+
+Run the 2x2 SG-Gate/deformable-head attribution experiment:
+
+```bash
+bash scripts/run_factorial_ablation.sh 0
+```
+
+Outputs are created under `runs/`, which is ignored by Git.
+
+## Paper results
+
+NWPU-RESISC45 results are means and sample standard deviations across the
+three joint split-and-optimization runs used in the paper.
+
+| Method | Accuracy (%) | Macro-F1 (%) |
+| --- | ---: | ---: |
+| ResNet-34 | 93.41 +/- 0.10 | 93.40 +/- 0.10 |
+| ProtoPNet | 89.49 +/- 0.62 | 89.47 +/- 0.64 |
+| TesNet | 90.30 +/- 0.38 | 90.29 +/- 0.37 |
+| AD-TesNet | **92.45 +/- 0.22** | **92.45 +/- 0.22** |
+
+The source summaries used to construct the paper tables are stored as JSON in
+`results/`.
+
+## Explanation evaluation
+
+Given a completed run directory:
+
+```bash
+python -m adtesnet.scripts.evaluate_interpretability \
+  --run-dir runs/<RUN_DIRECTORY> \
+  --dataset nwpu_resisc45 \
+  --split-seed 42 \
+  --gpu 0 \
+  --output outputs/interpretability.json
+
+python -m adtesnet.scripts.visualize_adtesnet \
+  --run-dir runs/<RUN_DIRECTORY> \
+  --dataset nwpu_resisc45 \
+  --split-seed 42 \
+  --output outputs/evidence.pdf
+```
+
+## Reproducibility notes
+
+- Model selection uses validation macro-F1; the test split is evaluated after
+  checkpoint selection.
+- Training and split seeds are recorded independently.
+- The published manifests contain relative filenames only.
+- ImageNet backbone weights are downloaded by PyTorch unless
+  `--no-pretrained` is supplied.
+- Full prototype projection currently requires CUDA because the upstream
+  projection implementation moves prototype tensors to the GPU.
+
+## Citation
+
+Citation metadata is provided in `CITATION.cff`. Please also cite TesNet:
+
+```bibtex
+@inproceedings{wang2021tesnet,
+  title     = {Interpretable Image Recognition by Constructing Transparent Embedding Space},
+  author    = {Wang, Jiaqi and Liu, Huafeng and Wang, Xinyue and Jing, Liping},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  pages     = {895--904},
+  year      = {2021}
+}
+```
+
+## License and provenance
+
+AD-TesNet is derived from the official
+[TesNet repository](https://github.com/JackeyWang96/TesNet), which in turn
+acknowledges ProtoPNet. The upstream TesNet repository did not include a
+license file when this package was prepared. See `THIRD_PARTY_NOTICE.md` and
+confirm redistribution permission before publishing this repository.

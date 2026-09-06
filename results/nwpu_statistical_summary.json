@@ -1,0 +1,24 @@
+{
+  "dataset": "nwpu_resisc45",
+  "seeds": [42, 123, 2024],
+  "ci_method": "95% t interval with df=2",
+  "ad_tesnet": {
+    "accuracy_mean_percent": 92.45238095238095,
+    "accuracy_sample_std_percent": 0.22391644412167966,
+    "accuracy_ci95_percent": [91.89614166922486, 93.00862023553704],
+    "macro_f1_mean_percent": 92.45434204737346,
+    "macro_f1_sample_std_percent": 0.21937557991522783,
+    "macro_f1_ci95_percent": [91.9093828962372, 92.99930119850971]
+  },
+  "tesnet": {
+    "accuracy_mean_percent": 90.30291005291005,
+    "accuracy_sample_std_percent": 0.3750017496669801,
+    "macro_f1_mean_percent": 90.29368956883748,
+    "macro_f1_sample_std_percent": 0.3690051225608404
+  },
+  "welch_two_sided_p": {
+    "accuracy": 0.0024386326067834087,
+    "macro_f1": 0.002296164553629748
+  },
+  "interpretation": "Descriptive protocol-level statistics; n=3 is too small for broad population claims."
+}

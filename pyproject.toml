@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ad-tesnet"
+version = "0.1.0"
+description = "Adaptive deformable transparent prototype learning for remote-sensing scene classification"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["adtesnet", "adtesnet.scripts", "models", "util"]
+py-modules = ["model", "push"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+adtesnet = ["manifests/**/*.csv", "manifests/**/*.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

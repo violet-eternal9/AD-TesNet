@@ -1,0 +1,245 @@
+{
+  "dataset": "NWPU-RESISC45",
+  "source": "https://arxiv.org/abs/1703.00121",
+  "split_seed": 2024,
+  "official_training_ratio": 0.2,
+  "validation_fraction_within_training_pool": 0.1,
+  "num_classes": 45,
+  "num_images": 31500,
+  "split_counts": {
+    "train": 5670,
+    "val": 630,
+    "test": 25200
+  },
+  "image_dimensions": {
+    "256x256": 31500
+  },
+  "per_class_split_counts": {
+    "airplane": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "airport": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "baseball_diamond": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "basketball_court": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "beach": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "bridge": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "chaparral": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "church": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "circular_farmland": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "cloud": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "commercial_area": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "dense_residential": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "desert": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "forest": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "freeway": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "golf_course": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "ground_track_field": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "harbor": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "industrial_area": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "intersection": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "island": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "lake": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "meadow": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "medium_residential": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "mobile_home_park": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "mountain": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "overpass": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "palace": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "parking_lot": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "railway": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "railway_station": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "rectangular_farmland": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "river": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "roundabout": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "runway": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "sea_ice": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "ship": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "snowberg": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "sparse_residential": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "stadium": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "storage_tank": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "tennis_court": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "terrace": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "thermal_power_station": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    },
+    "wetland": {
+      "train": 126,
+      "val": 14,
+      "test": 560
+    }
+  },
+  "invalid_images": []
+}

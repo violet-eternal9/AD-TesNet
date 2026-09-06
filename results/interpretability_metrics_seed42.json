@@ -1,0 +1,11 @@
+{
+  "samples": 25200,
+  "prediction_consistency_under_noise": 0.9936111111111111,
+  "top_prototype_consistency_under_noise": 0.9807142857142858,
+  "evidence_deletion_confidence_drop": 0.4831275757307571,
+  "random_deletion_confidence_drop": 0.24161240599162523,
+  "fidelity_margin_over_random": 0.24151516973913187,
+  "prototype_true_class_purity": 0.9172619047619047,
+  "projection_anchor_validity": 1.0,
+  "notes": "Purity uses the top evidence prototype; deletion masks the top 20% evidence cells."
+}

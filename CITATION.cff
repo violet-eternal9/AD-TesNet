@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+title: "AD-TesNet"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Cheng
+  - family-names: Shen
+    given-names: Zhenjiang
+  - family-names: Teng
+    given-names: Xiao
+version: 0.1.0
+date-released: 2026-09-06
+preferred-citation:
+  type: conference-paper
+  title: "Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification"
+  authors:
+    - family-names: Chen
+      given-names: Cheng
+    - family-names: Shen
+      given-names: Zhenjiang
+    - family-names: Teng
+      given-names: Xiao
+  year: 2026

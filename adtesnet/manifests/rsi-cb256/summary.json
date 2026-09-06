@@ -1,0 +1,211 @@
+{
+  "dataset": "RSI-CB256",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15000000000000005
+  },
+  "num_classes": 35,
+  "num_images": 24747,
+  "num_invalid_images": 0,
+  "image_dimensions": {
+    "256x256": 24744,
+    "128x128": 3
+  },
+  "unexpected_dimensions": [
+    {
+      "path": "transportation/bridge/bridge(438).tif",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "transportation/bridge/bridge(454).tif",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "transportation/bridge/bridge(7).tif",
+      "width": 128,
+      "height": 128
+    }
+  ],
+  "class_counts": {
+    "city_building": {
+      "train": 710,
+      "val": 152,
+      "test": 152
+    },
+    "container": {
+      "train": 462,
+      "val": 99,
+      "test": 99
+    },
+    "residents": {
+      "train": 566,
+      "val": 122,
+      "test": 122
+    },
+    "storage_room": {
+      "train": 915,
+      "val": 196,
+      "test": 196
+    },
+    "bare_land": {
+      "train": 604,
+      "val": 130,
+      "test": 130
+    },
+    "dry_farm": {
+      "train": 917,
+      "val": 196,
+      "test": 196
+    },
+    "green_farmland": {
+      "train": 450,
+      "val": 97,
+      "test": 97
+    },
+    "desert": {
+      "train": 764,
+      "val": 164,
+      "test": 164
+    },
+    "mountain": {
+      "train": 568,
+      "val": 122,
+      "test": 122
+    },
+    "sandbeach": {
+      "train": 376,
+      "val": 80,
+      "test": 80
+    },
+    "snow_mountain": {
+      "train": 807,
+      "val": 173,
+      "test": 173
+    },
+    "airplane": {
+      "train": 245,
+      "val": 53,
+      "test": 53
+    },
+    "pipeline": {
+      "train": 138,
+      "val": 30,
+      "test": 30
+    },
+    "town": {
+      "train": 235,
+      "val": 50,
+      "test": 50
+    },
+    "airport_runway": {
+      "train": 474,
+      "val": 102,
+      "test": 102
+    },
+    "avenue": {
+      "train": 380,
+      "val": 82,
+      "test": 82
+    },
+    "bridge": {
+      "train": 329,
+      "val": 70,
+      "test": 70
+    },
+    "crossroads": {
+      "train": 387,
+      "val": 83,
+      "test": 83
+    },
+    "highway": {
+      "train": 157,
+      "val": 33,
+      "test": 33
+    },
+    "marina": {
+      "train": 256,
+      "val": 55,
+      "test": 55
+    },
+    "parkinglot": {
+      "train": 327,
+      "val": 70,
+      "test": 70
+    },
+    "coastline": {
+      "train": 321,
+      "val": 69,
+      "test": 69
+    },
+    "dam": {
+      "train": 226,
+      "val": 49,
+      "test": 49
+    },
+    "hirst": {
+      "train": 440,
+      "val": 94,
+      "test": 94
+    },
+    "lakeshore": {
+      "train": 306,
+      "val": 66,
+      "test": 66
+    },
+    "river": {
+      "train": 377,
+      "val": 81,
+      "test": 81
+    },
+    "sea": {
+      "train": 720,
+      "val": 154,
+      "test": 154
+    },
+    "stream": {
+      "train": 482,
+      "val": 103,
+      "test": 103
+    },
+    "artificial_grassland": {
+      "train": 199,
+      "val": 42,
+      "test": 42
+    },
+    "forest": {
+      "train": 758,
+      "val": 162,
+      "test": 162
+    },
+    "mangrove": {
+      "train": 735,
+      "val": 157,
+      "test": 157
+    },
+    "river_protection_forest": {
+      "train": 366,
+      "val": 79,
+      "test": 79
+    },
+    "sapling": {
+      "train": 615,
+      "val": 132,
+      "test": 132
+    },
+    "shrubwood": {
+      "train": 931,
+      "val": 200,
+      "test": 200
+    },
+    "sparse_forest": {
+      "train": 777,
+      "val": 166,
+      "test": 167
+    }
+  },
+  "invalid_images": []
+}

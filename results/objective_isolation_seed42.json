@@ -1,0 +1,16 @@
+{
+  "dataset": "nwpu_resisc45",
+  "split_seed": 42,
+  "training_seed": 42,
+  "objective": "TesNet base loss plus gate/offset regularizers; diversity, repulsion, and hard-negative terms disabled",
+  "no_modules": {
+    "run": "runs/nwpu_resisc45-ad_tesnet-plain-objective-plain-no-module",
+    "accuracy": 0.9003968253968254,
+    "macro_f1": 0.9002309441566467
+  },
+  "ad_tesnet": {
+    "run": "runs/nwpu_resisc45-ad_tesnet-plain-objective-plain-full",
+    "accuracy": 0.9251587301587302,
+    "macro_f1": 0.9249526858329773
+  }
+}
