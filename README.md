@@ -217,6 +217,7 @@ Citation metadata is provided in `CITATION.cff`. Please also cite TesNet:
 
 AD-TesNet is derived from the official
 [TesNet repository](https://github.com/JackeyWang96/TesNet), which in turn
-acknowledges ProtoPNet. The upstream TesNet repository did not include a
-license file when this package was prepared. See `THIRD_PARTY_NOTICE.md` and
-confirm redistribution permission before publishing this repository.
+acknowledges ProtoPNet. TesNet is distributed under the MIT License, copyright
+(c) 2023 jackeywang7. This repository retains that notice and distributes the
+AD-TesNet modifications under the same license. See `LICENSE` and
+`THIRD_PARTY_NOTICE.md`.
