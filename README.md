@@ -3,6 +3,8 @@
 Official implementation package for **Semantic-Guided Adaptive Deformable
 Transparent Prototype Learning for Remote Sensing Scene Classification**.
 
+Published paper: [IEEE Xplore](https://ieeexplore.ieee.org/document/11782282).
+
 AD-TesNet extends [TesNet](https://github.com/JackeyWang96/TesNet) with:
 
 1. a Semantic-Guided Dynamic Dual Gate (SG-Gate) that regulates intermediate
@@ -201,7 +203,8 @@ python -m adtesnet.scripts.visualize_adtesnet \
 
 ## Citation
 
-Citation metadata is provided in `CITATION.cff`. Please also cite TesNet:
+Citation metadata for the associated paper is provided in `CITATION.cff`.
+Please also cite TesNet:
 
 ```bibtex
 @inproceedings{wang2021tesnet,
