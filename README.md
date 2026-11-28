@@ -32,6 +32,20 @@ that predictions remain traceable to image evidence.
 
 **Abstract:** Transparent prototype networks explain predictions by matching image regions to learned concepts, but fixed-grid evidence poorly represents overhead structures that vary in scale, orientation, and layout. We introduce AD-TesNet, which combines prototype-specific multi-point evidence acquisition and semantic-conditioned detail regulation within one TesNet Grassmannian embedding space while retaining projection to unwarped training patches. Under a 20 percent NWPU-RESISC45 development protocol, AD-TesNet reaches 92.45 percent accuracy and macro-F1 over three runs, improving TesNet by 2.15 and 2.16 points and closing 69 percent of the observed accuracy gap to ResNet-34. Factorial attribution identifies multi-point acquisition as the primary contributor and SG-Gate as its semantic regulator. AD-TesNet thereby improves the accuracy–interpretability tradeoff while preserving one inspectable concept space.
 
+## Interpretable predictions
+
+![Figure 3. Intrinsic evidence for correct and incorrect predictions](assets/fig3.png)
+
+*Figure 3. Intrinsic evidence for a correct decision (top) and an error (bottom).
+Red markers show weighted samples, and anchors are unwarped training patches.*
+
+The top row shows a church correctly classified as a church; the bottom row shows
+a church misclassified as a palace. Each row links the input image to the SG-Gate
+response, the selected prototype's evidence and sampling locations, and its
+projected training-patch anchor. The instance-specific scale `alpha` controls
+detail strength, while `p` identifies the selected prototype. These examples make
+the evidence used in both successful and failed predictions inspectable.
+
 ## Repository layout
 
 ```text
@@ -189,18 +203,6 @@ The source summaries used to construct the paper tables are stored as JSON in
 `results/`.
 
 ## Explanation evaluation
-
-![Figure 3. Intrinsic evidence for correct and incorrect predictions](assets/fig3.png)
-
-*Figure 3. Intrinsic evidence for a correct decision (top) and an error (bottom).
-Red markers show weighted samples, and anchors are unwarped training patches.*
-
-The top row shows a church correctly classified as a church; the bottom row shows
-a church misclassified as a palace. Each row links the input image to the SG-Gate
-response, the selected prototype's evidence and sampling locations, and its
-projected training-patch anchor. The instance-specific scale `alpha` controls
-detail strength, while `p` identifies the selected prototype. These examples make
-the evidence used in both successful and failed predictions inspectable.
 
 Given a completed run directory:
 
