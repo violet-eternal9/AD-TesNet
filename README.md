@@ -190,6 +190,18 @@ The source summaries used to construct the paper tables are stored as JSON in
 
 ## Explanation evaluation
 
+![Figure 3. Intrinsic evidence for correct and incorrect predictions](assets/fig3.png)
+
+*Figure 3. Intrinsic evidence for a correct decision (top) and an error (bottom).
+Red markers show weighted samples, and anchors are unwarped training patches.*
+
+The top row shows a church correctly classified as a church; the bottom row shows
+a church misclassified as a palace. Each row links the input image to the SG-Gate
+response, the selected prototype's evidence and sampling locations, and its
+projected training-patch anchor. The instance-specific scale `alpha` controls
+detail strength, while `p` identifies the selected prototype. These examples make
+the evidence used in both successful and failed predictions inspectable.
+
 Given a completed run directory:
 
 ```bash
