@@ -16,6 +16,15 @@ The classifier retains one TesNet Grassmannian embedding space. Prototype
 projection still uses unwarped training patches, so the learned basis concepts
 remain traceable to physical image evidence.
 
+## Paper
+
+**Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote
+Sensing Scene Classification**
+
+Cheng Chen, Zhenjiang Shen, and Xiao Teng (2026).
+
+[Read the published paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11782282).
+
 ## Repository layout
 
 ```text
@@ -203,7 +212,20 @@ python -m adtesnet.scripts.visualize_adtesnet \
 
 ## Citation
 
-Citation metadata for the associated paper is provided in `CITATION.cff`.
+If you use AD-TesNet in your research, please cite the associated paper:
+
+```bibtex
+@misc{chen2026adtesnet,
+  title  = {Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification},
+  author = {Chen, Cheng and Shen, Zhenjiang and Teng, Xiao},
+  year   = {2026},
+  url    = {https://ieeexplore.ieee.org/document/11782282}
+}
+```
+
+Download the BibTeX entry from [citation.bib](citation.bib).
+Citation metadata is also provided in [CITATION.cff](CITATION.cff).
+
 Please also cite TesNet:
 
 ```bibtex
