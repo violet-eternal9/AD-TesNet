@@ -1,32 +1,36 @@
-# AD-TesNet
+# AD-TesNet: Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification
 
-Official implementation package for **Semantic-Guided Adaptive Deformable
-Transparent Prototype Learning for Remote Sensing Scene Classification**.
+This repository presents the official implementation of
+[Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification](https://ieeexplore.ieee.org/document/11782282),
+published at **CVAA 2026**.
 
-Published paper: [IEEE Xplore](https://ieeexplore.ieee.org/document/11782282).
+![Figure 1. AD-TesNet architecture](assets/fig1.png)
 
-AD-TesNet extends [TesNet](https://github.com/JackeyWang96/TesNet) with:
+*Figure 1. AD-TesNet architecture. SG-Gate scales intermediate detail from global
+image semantics before it enters the single transparent embedding space. Each
+basis concept then uses a local sampling pattern, while prototype pushing anchors
+every basis to an unwarped training patch.*
 
-1. a Semantic-Guided Dynamic Dual Gate (SG-Gate) that regulates intermediate
-   structural detail using the image-level semantic state; and
-2. prototype-specific multi-point evidence acquisition with bounded bilinear
-   sampling.
+Remote sensing scenes contain structures such as runways, rivers, and railway
+tracks whose scale, orientation, and layout vary across images. AD-TesNet adapts
+how each prototype gathers evidence from these structures. Its Semantic-Guided
+Dynamic Dual Gate (SG-Gate) regulates intermediate structural detail using global
+image semantics, and its deformable matching head gathers prototype-specific
+samples around bounded local anchors. Both operate within one TesNet Grassmannian
+embedding space, with prototypes projected to real, unwarped training patches so
+that predictions remain traceable to image evidence.
 
-The classifier retains one TesNet Grassmannian embedding space. Prototype
-projection still uses unwarped training patches, so the learned basis concepts
-remain traceable to physical image evidence.
+> **Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification**
+>
+> Cheng Chen, Zhenjiang Shen, Xiao Teng
+>
+> *2026 6th International Conference on Computer Vision, Application and Algorithm (CVAA), pp. 792–796, IEEE, 2026*
+>
+> [Paper](https://ieeexplore.ieee.org/document/11782282) |
+> [DOI: 10.1109/cvaa71532.2026.11782282](https://doi.org/10.1109/cvaa71532.2026.11782282) |
+> [BibTeX](citation.bib)
 
-## Paper
-
-**Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote
-Sensing Scene Classification**
-
-Cheng Chen, Zhenjiang Shen, and Xiao Teng. In *2026 6th International Conference
-on Computer Vision, Application and Algorithm (CVAA)*, pp. 792–796, IEEE, 2026.
-
-DOI: [10.1109/cvaa71532.2026.11782282](https://doi.org/10.1109/cvaa71532.2026.11782282).
-
-[Read the published paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11782282).
+**Abstract:** Transparent prototype networks explain predictions by matching image regions to learned concepts, but fixed-grid evidence poorly represents overhead structures that vary in scale, orientation, and layout. We introduce AD-TesNet, which combines prototype-specific multi-point evidence acquisition and semantic-conditioned detail regulation within one TesNet Grassmannian embedding space while retaining projection to unwarped training patches. Under a 20 percent NWPU-RESISC45 development protocol, AD-TesNet reaches 92.45 percent accuracy and macro-F1 over three runs, improving TesNet by 2.15 and 2.16 points and closing 69 percent of the observed accuracy gap to ResNet-34. Factorial attribution identifies multi-point acquisition as the primary contributor and SG-Gate as its semantic regulator. AD-TesNet thereby improves the accuracy–interpretability tradeoff while preserving one inspectable concept space.
 
 ## Repository layout
 
@@ -35,6 +39,7 @@ DOI: [10.1109/cvaa71532.2026.11782282](https://doi.org/10.1109/cvaa71532.2026.11
 |-- adtesnet/                 Training, evaluation, and dataset utilities
 |   |-- manifests/            Filename-level splits used in the paper
 |   `-- scripts/              Preparation, visualization, and analysis tools
+|-- assets/                   Paper figures for the README
 |-- models/                   AD-TesNet, SG-Gate, deformable head, backbones
 |-- results/                  Compact machine-readable paper results
 |-- scripts/                  Reproduction shell scripts
@@ -244,4 +249,3 @@ Please also cite TesNet:
   year      = {2021}
 }
 ```
-
