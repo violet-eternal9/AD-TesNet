@@ -21,7 +21,10 @@ remain traceable to physical image evidence.
 **Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote
 Sensing Scene Classification**
 
-Cheng Chen, Zhenjiang Shen, and Xiao Teng (2026).
+Cheng Chen, Zhenjiang Shen, and Xiao Teng. In *2026 6th International Conference
+on Computer Vision, Application and Algorithm (CVAA)*, pp. 792–796, IEEE, 2026.
+
+DOI: [10.1109/cvaa71532.2026.11782282](https://doi.org/10.1109/cvaa71532.2026.11782282).
 
 [Read the published paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11782282).
 
@@ -215,11 +218,15 @@ python -m adtesnet.scripts.visualize_adtesnet \
 If you use AD-TesNet in your research, please cite the associated paper:
 
 ```bibtex
-@misc{chen2026adtesnet,
-  title  = {Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification},
-  author = {Chen, Cheng and Shen, Zhenjiang and Teng, Xiao},
-  year   = {2026},
-  url    = {https://ieeexplore.ieee.org/document/11782282}
+@inproceedings{chen2026adtesnet,
+  title     = {Semantic-Guided Adaptive Deformable Transparent Prototype Learning for Remote Sensing Scene Classification},
+  author    = {Chen, Cheng and Shen, Zhenjiang and Teng, Xiao},
+  booktitle = {2026 6th International Conference on Computer Vision, Application and Algorithm (CVAA)},
+  year      = {2026},
+  pages     = {792--796},
+  publisher = {IEEE},
+  doi       = {10.1109/cvaa71532.2026.11782282},
+  url       = {https://ieeexplore.ieee.org/document/11782282}
 }
 ```
 

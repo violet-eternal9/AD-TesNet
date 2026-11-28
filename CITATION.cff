@@ -23,3 +23,11 @@ preferred-citation:
     - family-names: Teng
       given-names: Xiao
   year: 2026
+  collection-title: "2026 6th International Conference on Computer Vision, Application and Algorithm (CVAA)"
+  conference:
+    name: "2026 6th International Conference on Computer Vision, Application and Algorithm (CVAA)"
+  start: 792
+  end: 796
+  publisher:
+    name: IEEE
+  doi: "10.1109/cvaa71532.2026.11782282"
